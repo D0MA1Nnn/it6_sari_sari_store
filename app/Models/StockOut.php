@@ -23,4 +23,9 @@ class StockOut extends Model
     {
         return $this->belongsTo(Product::class, 'ProductID');
     }
+
+    public function transaction(): BelongsTo
+    {
+        return $this->belongsTo(Transaction::class, 'Transaction_ID');
+    }
 }

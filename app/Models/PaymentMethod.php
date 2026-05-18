@@ -13,11 +13,11 @@ class PaymentMethod extends Model
     protected $table = 'payment_methods';
 
     protected $fillable = [
-        'Method',
+        'method',
     ];
 
     public function transactions(): HasMany
     {
-        return $this->hasMany(Transaction::class, 'PaymentMethodID');
+        return $this->hasMany(Transaction::class, 'payment_method_id');
     }
 }

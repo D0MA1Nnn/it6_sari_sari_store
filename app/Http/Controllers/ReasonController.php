@@ -19,7 +19,7 @@ class ReasonController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'Title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
         ]);
 
         Reason::create($validated);
@@ -30,7 +30,7 @@ class ReasonController extends Controller
     public function update(Request $request, Reason $reason): RedirectResponse
     {
         $validated = $request->validate([
-            'Title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
         ]);
 
         $reason->update($validated);

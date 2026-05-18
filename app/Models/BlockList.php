@@ -13,17 +13,17 @@ class BlockList extends Model
     protected $table = 'block_lists';
 
     protected $fillable = [
-        'CustomerID',
-        'ViolationID',
+        'customer_id',
+        'violation_id',
     ];
 
     public function customer(): BelongsTo
     {
-        return $this->belongsTo(Customer::class, 'CustomerID');
+        return $this->belongsTo(Customer::class, 'customer_id');
     }
 
     public function violation(): BelongsTo
     {
-        return $this->belongsTo(Violation::class, 'ViolationID');
+        return $this->belongsTo(Violation::class, 'violation_id');
     }
 }

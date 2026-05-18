@@ -54,7 +54,7 @@
                     @foreach($categories as $category)
                     <tr class="table-row-hover transition-smooth">
                         <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $category->id }}</td>
-                        <td class="px-6 py-4 text-sm text-gray-700">{{ $category->Title }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-700">{{ $category->title }}</td>
                         <td class="px-6 py-4 text-right space-x-2">
                             <button onclick='openEditCategory({{ json_encode($category) }})' class="text-amber-600 hover:text-amber-700 font-medium text-sm transition-smooth">Edit</button>
                             <button onclick='openDeleteModal("{{ route('categories.destroy', $category) }}")' class="text-rose-600 hover:text-rose-700 font-medium text-sm transition-smooth">Delete</button>
@@ -82,7 +82,7 @@
                 @csrf
                 <div class="mb-5">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
-                    <input type="text" name="Title" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    <input type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                 </div>
                 <div class="flex justify-end space-x-3">
                     <button type="button" onclick="closeModal('addModal')" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-smooth">Cancel</button>
@@ -109,7 +109,7 @@
                 @method('PUT')
                 <div class="mb-5">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
-                    <input id="editTitle" type="text" name="Title" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    <input id="editTitle" type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                 </div>
                 <div class="flex justify-end space-x-3">
                     <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-smooth">Cancel</button>
@@ -157,7 +157,7 @@
     }
     function openEditCategory(category) {
         document.getElementById('editForm').action = `/categories/${category.id}`;
-        document.getElementById('editTitle').value = category.Title;
+        document.getElementById('editTitle').value = category.title;
         openModal('editModal');
     }
     function openDeleteModal(url) {

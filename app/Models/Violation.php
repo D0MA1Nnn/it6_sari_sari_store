@@ -18,6 +18,6 @@ class Violation extends Model
 
     public function blockLists(): HasMany
     {
-        return $this->hasMany(BlockList::class, 'ViolationID');
+        return $this->hasMany(BlockList::class, 'violation_id');
     }
 }

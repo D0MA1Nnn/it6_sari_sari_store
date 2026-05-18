@@ -48,7 +48,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Stock In Records</p>
+                    <p class="text-sm text-gray-500">total Stock In Records</p>
                     <p class="text-2xl font-bold text-gray-800">{{ number_format($stockIns->count()) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
@@ -61,8 +61,8 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Units Received</p>
-                    <p class="text-2xl font-bold text-gray-800">{{ number_format($stockIns->sum('Quantity')) }}</p>
+                    <p class="text-sm text-gray-500">total Units Received</p>
+                    <p class="text-2xl font-bold text-gray-800">{{ number_format($stockIns->sum('quantity')) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
                     <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,8 +74,8 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Cost</p>
-                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($stockIns->sum(fn($s) => $s->CostPrice * $s->Quantity), 2) }}</p>
+                    <p class="text-sm text-gray-500">total Cost</p>
+                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($stockIns->sum(fn($s) => $s->cost_price * $s->quantity), 2) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
                     <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -87,8 +87,8 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Avg. Cost Price</p>
-                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($stockIns->avg('CostPrice'), 2) }}</p>
+                    <p class="text-sm text-gray-500">Avg. Cost selling_price</p>
+                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($stockIns->avg('cost_price'), 2) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
                     <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -112,9 +112,9 @@
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">ID</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Product</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Supplier</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Cost Price</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Quantity</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Cost</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Cost selling_price</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">quantity</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">total Cost</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date Received</th>
                         <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
@@ -124,15 +124,15 @@
                     <tr class="table-row-hover transition-smooth">
                         <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $stockIn->id }}</td>
                         <td class="px-6 py-4">
-                            <div class="font-medium text-gray-900">{{ $stockIn->product?->Name }}</div>
-                            <div class="text-xs text-gray-400">ID: {{ $stockIn->ProductID }}</div>
+                            <div class="font-medium text-gray-900">{{ $stockIn->product?->name }}</div>
+                            <div class="text-xs text-gray-400">ID: {{ $stockIn->product_id }}</div>
                         </td>
                         <td class="px-6 py-4">
-                            <div class="text-sm text-gray-700">{{ $stockIn->supplier?->Name }}</div>
+                            <div class="text-sm text-gray-700">{{ $stockIn->supplier?->name }}</div>
                         </td>
-                        <td class="px-6 py-4 text-sm text-right font-semibold text-gray-900">₱{{ number_format($stockIn->CostPrice, 2) }}</td>
-                        <td class="px-6 py-4 text-sm text-right font-semibold">{{ number_format($stockIn->Quantity) }}</td>
-                        <td class="px-6 py-4 text-sm text-right font-bold text-indigo-600">₱{{ number_format($stockIn->CostPrice * $stockIn->Quantity, 2) }}</td>
+                        <td class="px-6 py-4 text-sm text-right font-semibold text-gray-900">₱{{ number_format($stockIn->cost_price, 2) }}</td>
+                        <td class="px-6 py-4 text-sm text-right font-semibold">{{ number_format($stockIn->quantity) }}</td>
+                        <td class="px-6 py-4 text-sm text-right font-bold text-indigo-600">₱{{ number_format($stockIn->cost_price * $stockIn->quantity, 2) }}</td>
                         <td class="px-6 py-4 text-sm text-gray-500">{{ $stockIn->created_at ? $stockIn->created_at->format('M d, Y') : '—' }}</td>
                         <td class="px-6 py-4 text-right space-x-2">
                             <button onclick='openEditStockIn({{ json_encode($stockIn) }})' class="text-amber-600 hover:text-amber-700 font-medium text-sm transition-smooth">Edit</button>
@@ -174,39 +174,39 @@
                     </svg>
                 </button>
             </div>
-            <form action="{{ route('stock-in.store') }}" method="POST" class="space-y-4">
+            <form id="addStockInForm" action="{{ route('stock-in.store') }}" method="POST" class="space-y-4">
                 @csrf
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Product</label>
-                        <select name="ProductID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        <select name="product_ids[]" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                             <option value="">Select Product</option>
                             @foreach($products as $product)
-                                <option value="{{ $product->id }}">{{ $product->Name }}</option>
+                                <option value="{{ $product->id }}">{{ $product->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Supplier</label>
-                        <select name="SupplierID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                        <select name="supplier_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
                             <option value="">Select Supplier</option>
                             @foreach($suppliers as $supplier)
-                                <option value="{{ $supplier->id }}">{{ $supplier->Name }}</option>
+                                <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Cost Price (₱)</label>
-                        <input type="number" step="0.01" name="CostPrice" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="0.00">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Cost selling_price (₱)</label>
+                        <input type="number" step="0.01" name="cost_prices[]" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="0.00">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
-                        <input type="number" name="Quantity" min="1" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Number of units">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">quantity</label>
+                        <input type="number" name="quantities[]" min="1" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Number of units">
                     </div>
                 </div>
                 <div class="bg-indigo-50 rounded-lg p-3 border border-indigo-200">
                     <div class="flex justify-between items-center">
-                        <span class="text-sm font-medium text-indigo-700">Total Cost:</span>
+                        <span class="text-sm font-medium text-indigo-700">total Cost:</span>
                         <span id="addTotal" class="text-lg font-bold text-indigo-700">₱0.00</span>
                     </div>
                 </div>
@@ -245,32 +245,32 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Product</label>
-                        <select id="editProductID" name="ProductID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <select id="editProductID" name="product_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                             @foreach($products as $product)
-                                <option value="{{ $product->id }}">{{ $product->Name }}</option>
+                                <option value="{{ $product->id }}">{{ $product->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Supplier</label>
-                        <select id="editSupplierID" name="SupplierID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <select id="editSupplierID" name="supplier_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                             @foreach($suppliers as $supplier)
-                                <option value="{{ $supplier->id }}">{{ $supplier->Name }}</option>
+                                <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Cost Price (₱)</label>
-                        <input id="editCostPrice" type="number" step="0.01" name="CostPrice" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Cost selling_price (₱)</label>
+                        <input id="editCostPrice" type="number" step="0.01" name="cost_price" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
-                        <input id="editQuantity" type="number" name="Quantity" min="1" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">quantity</label>
+                        <input id="editQuantity" type="number" name="quantity" min="1" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                 </div>
                 <div class="bg-amber-50 rounded-lg p-3 border border-amber-200">
                     <div class="flex justify-between items-center">
-                        <span class="text-sm font-medium text-amber-700">Total Cost:</span>
+                        <span class="text-sm font-medium text-amber-700">total Cost:</span>
                         <span id="editTotal" class="text-lg font-bold text-amber-700">₱0.00</span>
                     </div>
                 </div>
@@ -312,74 +312,109 @@
 </div>
 
 <script>
-    // Calculate total in add modal
-    const addCostPrice = document.querySelector('#addModal input[name="CostPrice"]');
-    const addQuantity = document.querySelector('#addModal input[name="Quantity"]');
     const addTotalSpan = document.getElementById('addTotal');
-    
+
     function updateAddTotal() {
-        const cost = parseFloat(addCostPrice?.value) || 0;
-        const qty = parseInt(addQuantity?.value) || 0;
-        const total = cost * qty;
+        let total = 0;
+        document.querySelectorAll('#addStockInForm input[name="cost_prices[]"]').forEach((costInput, index) => {
+            const qtyInput = document.querySelectorAll('#addStockInForm input[name="quantities[]"]')[index];
+            const cost = parseFloat(costInput?.value) || 0;
+            const qty = parseInt(qtyInput?.value, 10) || 0;
+            total += cost * qty;
+        });
+
         if (addTotalSpan) {
-            addTotalSpan.textContent = `₱${total.toFixed(2)}`;
+            addTotalSpan.textContent = `PHP ${total.toFixed(2)}`;
         }
     }
-    
-    if (addCostPrice) addCostPrice.addEventListener('input', updateAddTotal);
-    if (addQuantity) addQuantity.addEventListener('input', updateAddTotal);
-    
+
+    function addStockInItemRow() {
+        const lineItems = document.getElementById('stockInLineItems');
+        const row = document.createElement('div');
+        row.className = 'line-item-row grid grid-cols-12 gap-2 items-end';
+        row.innerHTML = `
+            <div class="col-span-5">
+                <select name="product_ids[]" class="w-full px-3 py-2 border border-gray-300 rounded-lg" required>
+                    <option value="">Select Product</option>
+                    @foreach($products as $product)
+                        <option value="{{ $product->id }}">{{ $product->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-span-3">
+                <input type="number" step="0.01" name="cost_prices[]" min="0" required class="w-full px-3 py-2 border border-gray-300 rounded-lg" placeholder="Cost">
+            </div>
+            <div class="col-span-3">
+                <input type="number" name="quantities[]" min="1" value="1" required class="w-full px-3 py-2 border border-gray-300 rounded-lg" placeholder="Qty">
+            </div>
+            <div class="col-span-1">
+                <button type="button" class="w-full px-2 py-2 text-rose-600 border border-rose-200 rounded-lg hover:bg-rose-50" onclick="removeStockInItemRow(this)">x</button>
+            </div>
+        `;
+
+        lineItems.appendChild(row);
+        row.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', updateAddTotal));
+        updateAddTotal();
+    }
+
+    function removeStockInItemRow(button) {
+        button.closest('.line-item-row').remove();
+        updateAddTotal();
+    }
+
+    document.querySelectorAll('#addStockInForm input[name="cost_prices[]"], #addStockInForm input[name="quantities[]"], #addStockInForm select[name="product_ids[]"]').forEach((el) => {
+        el.addEventListener('input', updateAddTotal);
+    });
+
     function openModal(id) {
         document.getElementById(id).classList.remove('hidden');
         document.getElementById(id).style.display = 'flex';
     }
-    
+
     function closeModal(id) {
         document.getElementById(id).classList.add('hidden');
         document.getElementById(id).style.display = 'none';
-        // Reset form when closing
         if (id === 'addModal') {
-            if (addTotalSpan) addTotalSpan.textContent = '₱0.00';
+            if (addTotalSpan) addTotalSpan.textContent = 'PHP 0.00';
+            const lineItems = document.getElementById('stockInLineItems');
+            if (lineItems) lineItems.innerHTML = '';
         }
     }
-    
+
     function openEditStockIn(stockIn) {
         document.getElementById('editForm').action = `/stock-in/${stockIn.id}`;
-        document.getElementById('editProductID').value = stockIn.ProductID;
-        document.getElementById('editSupplierID').value = stockIn.SupplierID;
-        document.getElementById('editCostPrice').value = stockIn.CostPrice;
-        document.getElementById('editQuantity').value = stockIn.Quantity;
-        
-        // Update edit total
-        const total = stockIn.CostPrice * stockIn.Quantity;
-        document.getElementById('editTotal').textContent = `₱${total.toFixed(2)}`;
-        
+        document.getElementById('editProductID').value = stockIn.product_id;
+        document.getElementById('editSupplierID').value = stockIn.supplier_id;
+        document.getElementById('editCostPrice').value = stockIn.cost_price;
+        document.getElementById('editQuantity').value = stockIn.quantity;
+
+        const total = stockIn.cost_price * stockIn.quantity;
+        document.getElementById('editTotal').textContent = `PHP ${total.toFixed(2)}`;
+
         openModal('editModal');
     }
-    
-    // Update edit total when fields change
-    const editCostPrice = document.querySelector('#editModal input[name="CostPrice"]');
-    const editQuantity = document.querySelector('#editModal input[name="Quantity"]');
+
+    const editCostPrice = document.querySelector('#editModal input[name="cost_price"]');
+    const editQuantity = document.querySelector('#editModal input[name="quantity"]');
     const editTotalSpan = document.getElementById('editTotal');
-    
+
     function updateEditTotal() {
         const cost = parseFloat(editCostPrice?.value) || 0;
-        const qty = parseInt(editQuantity?.value) || 0;
+        const qty = parseInt(editQuantity?.value, 10) || 0;
         const total = cost * qty;
         if (editTotalSpan) {
-            editTotalSpan.textContent = `₱${total.toFixed(2)}`;
+            editTotalSpan.textContent = `PHP ${total.toFixed(2)}`;
         }
     }
-    
+
     if (editCostPrice) editCostPrice.addEventListener('input', updateEditTotal);
     if (editQuantity) editQuantity.addEventListener('input', updateEditTotal);
-    
+
     function openDeleteModal(url) {
         document.getElementById('deleteForm').action = url;
         openModal('deleteModal');
     }
-    
-    // Close modals when clicking outside
+
     document.addEventListener('click', function(event) {
         if (event.target.classList.contains('modal-backdrop')) {
             const modals = document.querySelectorAll('.fixed');
@@ -391,3 +426,6 @@
     });
 </script>
 @endsection
+
+
+

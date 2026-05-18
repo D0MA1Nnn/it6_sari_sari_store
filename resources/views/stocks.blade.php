@@ -48,7 +48,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Products</p>
+                    <p class="text-sm text-gray-500">total Products</p>
                     <p class="text-2xl font-bold text-gray-800">{{ $stocks->count() }}</p>
                 </div>
                 <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
@@ -61,8 +61,8 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Units in Stock</p>
-                    <p class="text-2xl font-bold text-gray-800">{{ number_format($stocks->sum('StockQuantity')) }}</p>
+                    <p class="text-sm text-gray-500">total Units in Stock</p>
+                    <p class="text-2xl font-bold text-gray-800">{{ number_format($stocks->sum('stock_quantity')) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
                     <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,8 +74,8 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Average Price</p>
-                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($stocks->avg('RetailPrice'), 2) }}</p>
+                    <p class="text-sm text-gray-500">Average selling_price</p>
+                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($stocks->avg('selling_price'), 2) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
                     <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -88,7 +88,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-500">Inventory Value</p>
-                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($stocks->sum(fn($s) => $s->StockQuantity * $s->RetailPrice), 2) }}</p>
+                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($stocks->sum(fn($s) => $s->stock_quantity * $s->selling_price), 2) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
                     <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,38 +111,38 @@
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">ID</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Product</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Retail Price</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Stock Quantity</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Value</th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Retail selling_price</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Stock quantity</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">total Value</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">status</th>
                         <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200 bg-white">
                     @foreach($stocks as $stock)
                     @php
-                        $statusColor = match($stock->Status) {
+                        $statusColor = match($stock->status) {
                             'Available' => 'bg-emerald-100 text-emerald-700',
                             'Low Stock' => 'bg-amber-100 text-amber-700',
                             'Out of Stock' => 'bg-rose-100 text-rose-700',
                             default => 'bg-gray-100 text-gray-700'
                         };
-                        $stockLevel = $stock->StockQuantity;
+                        $stockLevel = $stock->stock_quantity;
                         $rowClass = $stockLevel <= 5 ? 'bg-rose-50' : ($stockLevel <= 15 ? 'bg-amber-50' : '');
                     @endphp
                     <tr class="table-row-hover transition-smooth {{ $rowClass }}">
                         <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $stock->id }}</td>
                         <td class="px-6 py-4">
-                            <div class="font-medium text-gray-900">{{ $stock->product?->Name }}</div>
-                            <div class="text-xs text-gray-400">ID: {{ $stock->ProductID }}</div>
+                            <div class="font-medium text-gray-900">{{ $stock->product?->name }}</div>
+                            <div class="text-xs text-gray-400">ID: {{ $stock->product_id }}</div>
                         </td>
-                        <td class="px-6 py-4 text-sm text-right font-semibold text-gray-900">₱{{ number_format($stock->RetailPrice, 2) }}</td>
+                        <td class="px-6 py-4 text-sm text-right font-semibold text-gray-900">₱{{ number_format($stock->selling_price, 2) }}</td>
                         <td class="px-6 py-4 text-sm text-right font-bold {{ $stockLevel <= 5 ? 'text-rose-600' : ($stockLevel <= 15 ? 'text-amber-600' : 'text-gray-900') }}">
                             {{ number_format($stockLevel) }}
                         </td>
-                        <td class="px-6 py-4 text-sm text-right text-gray-700">₱{{ number_format($stock->StockQuantity * $stock->RetailPrice, 2) }}</td>
+                        <td class="px-6 py-4 text-sm text-right text-gray-700">₱{{ number_format($stock->stock_quantity * $stock->selling_price, 2) }}</td>
                         <td class="px-6 py-4">
-                            <span class="px-2 py-1 text-xs font-medium rounded-full {{ $statusColor }}">{{ $stock->Status }}</span>
+                            <span class="px-2 py-1 text-xs font-medium rounded-full {{ $statusColor }}">{{ $stock->status }}</span>
                         </td>
                         <td class="px-6 py-4 text-right space-x-2">
                             <button onclick='openEditStock({{ json_encode($stock) }})' class="text-amber-600 hover:text-amber-700 font-medium text-sm transition-smooth">Edit</button>
@@ -181,26 +181,26 @@
                 @csrf
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Product</label>
-                    <select name="ProductID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    <select name="product_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                         <option value="">Select Product</option>
                         @foreach($products as $product)
-                            <option value="{{ $product->id }}">{{ $product->Name }}</option>
+                            <option value="{{ $product->id }}">{{ $product->name }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Retail Price (₱)</label>
-                        <input type="number" step="0.01" name="RetailPrice" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="0.00">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Retail selling_price (₱)</label>
+                        <input type="number" step="0.01" name="selling_price" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="0.00">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
-                        <input type="number" name="StockQuantity" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Units in stock">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Stock quantity</label>
+                        <input type="number" name="stock_quantity" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Units in stock">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
-                    <select name="Status" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">status</label>
+                    <select name="status" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
                         <option value="Available">Available</option>
                         <option value="Low Stock">Low Stock</option>
                         <option value="Out of Stock">Out of Stock</option>
@@ -233,25 +233,25 @@
                 @method('PUT')
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Product</label>
-                    <select id="editProductID" name="ProductID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    <select id="editProductID" name="product_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
                         @foreach($products as $product)
-                            <option value="{{ $product->id }}">{{ $product->Name }}</option>
+                            <option value="{{ $product->id }}">{{ $product->name }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Retail Price (₱)</label>
-                        <input id="editRetailPrice" type="number" step="0.01" name="RetailPrice" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Retail selling_price (₱)</label>
+                        <input id="editRetailPrice" type="number" step="0.01" name="selling_price" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Stock Quantity</label>
-                        <input id="editStockQuantity" type="number" name="StockQuantity" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Stock quantity</label>
+                        <input id="editStockQuantity" type="number" name="stock_quantity" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
-                    <select id="editStatus" name="Status" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">status</label>
+                    <select id="editStatus" name="status" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                         <option value="Available">Available</option>
                         <option value="Low Stock">Low Stock</option>
                         <option value="Out of Stock">Out of Stock</option>
@@ -307,10 +307,10 @@
     
     function openEditStock(stock) {
         document.getElementById('editForm').action = `/stocks/${stock.id}`;
-        document.getElementById('editProductID').value = stock.ProductID;
-        document.getElementById('editRetailPrice').value = stock.RetailPrice;
-        document.getElementById('editStockQuantity').value = stock.StockQuantity;
-        document.getElementById('editStatus').value = stock.Status;
+        document.getElementById('editProductID').value = stock.product_id;
+        document.getElementById('editRetailPrice').value = stock.selling_price;
+        document.getElementById('editStockQuantity').value = stock.stock_quantity;
+        document.getElementById('editStatus').value = stock.status;
         openModal('editModal');
     }
     

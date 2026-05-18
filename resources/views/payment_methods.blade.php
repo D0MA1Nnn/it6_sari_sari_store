@@ -100,7 +100,7 @@
         @foreach($paymentMethods as $paymentMethod)
         @php
             $usageCount = $paymentMethod->transactions ? $paymentMethod->transactions->count() : 0;
-            $icon = match(strtolower($paymentMethod->Method)) {
+            $icon = match(strtolower($paymentMethod->method)) {
                 'cash' => '💰',
                 'credit card', 'credit' => '💳',
                 'debit card', 'debit' => '💳',
@@ -119,7 +119,7 @@
                             {{ $icon }}
                         </div>
                         <div>
-                            <h3 class="font-semibold text-gray-800">{{ $paymentMethod->Method }}</h3>
+                            <h3 class="font-semibold text-gray-800">{{ $paymentMethod->method }}</h3>
                             <div class="flex items-center space-x-1 mt-1">
                                 <span class="text-xs text-gray-500">ID: {{ $paymentMethod->id }}</span>
                                 @if($usageCount > 0)
@@ -223,7 +223,7 @@
                 @csrf
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method Name</label>
-                    <input type="text" name="Method" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., Cash, Credit Card, PayPal">
+                    <input type="text" name="method" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., Cash, Credit Card, PayPal">
                     <p class="text-xs text-gray-500 mt-1">Enter a clear, descriptive name for the payment method.</p>
                 </div>
                 <div class="flex justify-end space-x-3 pt-2">
@@ -260,7 +260,7 @@
                 @method('PUT')
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method Name</label>
-                    <input id="editMethod" type="text" name="Method" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                    <input id="editMethod" type="text" name="method" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
                 </div>
                 <div class="flex justify-end space-x-3 pt-2">
                     <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
@@ -312,7 +312,7 @@
     
     function openEditMethod(method) {
         document.getElementById('editForm').action = `/payment-methods/${method.id}`;
-        document.getElementById('editMethod').value = method.Method;
+        document.getElementById('editMethod').value = method.method;
         openModal('editModal');
     }
     

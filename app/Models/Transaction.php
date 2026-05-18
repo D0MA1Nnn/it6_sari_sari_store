@@ -14,42 +14,42 @@ class Transaction extends Model
     protected $table = 'transactions';
 
     protected $fillable = [
-        'ProductID',
-        'CustomerID',
-        'PaymentMethodID',
-        'PaymentTermID',
-        'Quantity',
-        'Price',
-        'Total',
+        'product_id',
+        'customer_id',
+        'payment_method_id',
+        'payment_term_id',
+        'quantity',
+        'selling_price',
+        'total',
     ];
 
     protected $casts = [
-        'Price' => 'decimal:2',
-        'Total' => 'decimal:2',
+        'selling_price' => 'decimal:2',
+        'total' => 'decimal:2',
     ];
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class, 'ProductID');
+        return $this->belongsTo(Product::class, 'product_id');
     }
 
     public function customer(): BelongsTo
     {
-        return $this->belongsTo(Customer::class, 'CustomerID');
+        return $this->belongsTo(Customer::class, 'customer_id');
     }
 
     public function paymentMethod(): BelongsTo
     {
-        return $this->belongsTo(PaymentMethod::class, 'PaymentMethodID');
+        return $this->belongsTo(PaymentMethod::class, 'payment_method_id');
     }
 
     public function paymentTerm(): BelongsTo
     {
-        return $this->belongsTo(PaymentTerm::class, 'PaymentTermID');
+        return $this->belongsTo(PaymentTerm::class, 'payment_term_id');
     }
 
     public function stockOuts(): HasMany
     {
-        return $this->hasMany(StockOut::class, 'Transaction_ID');
+        return $this->hasMany(StockOut::class, 'transaction_id');
     }
 }

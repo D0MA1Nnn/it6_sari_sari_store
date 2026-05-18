@@ -13,11 +13,11 @@ class Category extends Model
     protected $table = 'categories';
 
     protected $fillable = [
-        'Title',
+        'title',
     ];
 
     public function products(): HasMany
     {
-        return $this->hasMany(Product::class, 'CategoryID');
+        return $this->hasMany(Product::class, 'category_id');
     }
 }

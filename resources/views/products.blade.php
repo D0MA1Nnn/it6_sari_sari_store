@@ -35,6 +35,12 @@
         </div>
     @endif
 
+    @if($databaseUnavailable ?? false)
+        <div class="bg-amber-50 border-l-4 border-amber-500 text-amber-800 p-4 rounded-lg shadow-sm">
+            Database connection is currently unavailable. Page loaded in safe mode with empty data.
+        </div>
+    @endif
+
     <!-- Products Table -->
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
@@ -45,7 +51,7 @@
                 <thead class="bg-gray-50">
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Product Name</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Product name</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Category</th>
                         <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase">Actions</th>
                     </tr>
@@ -54,8 +60,8 @@
                     @foreach($products as $product)
                     <tr class="table-row-hover transition-smooth">
                         <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $product->id }}</td>
-                        <td class="px-6 py-4 text-sm text-gray-700">{{ $product->Name }}</td>
-                        <td class="px-6 py-4 text-sm text-gray-700">{{ $product->category?->Title }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-700">{{ $product->name }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-700">{{ $product->category?->title }}</td>
                         <td class="px-6 py-4 text-right space-x-2">
                             <button onclick='openEditProduct({{ json_encode($product) }})' class="text-amber-600 hover:text-amber-700 text-sm font-medium">Edit</button>
                             <button onclick='openDeleteModal("{{ route('products.destroy', $product) }}")' class="text-rose-600 hover:text-rose-700 text-sm font-medium">Delete</button>
@@ -79,30 +85,30 @@
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Product ID</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Product</th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Category</th>
                         <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase">Stock Qty</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase">Retail Price</th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase">Lowest Price</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase">Highest Price</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">status</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200">
                     @foreach($inventory as $row)
                     <tr class="table-row-hover">
-                        <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $row->ProductID }}</td>
-                        <td class="px-6 py-4 text-sm text-gray-700">{{ $row->ProductName }}</td>
-                        <td class="px-6 py-4 text-sm text-gray-700">{{ $row->Category }}</td>
-                        <td class="px-6 py-4 text-sm text-right font-semibold {{ $row->StockQuantity <= 10 ? 'text-rose-600' : 'text-gray-900' }}">{{ number_format($row->StockQuantity) }}</td>
-                        <td class="px-6 py-4 text-sm text-right text-gray-900">₱{{ number_format($row->RetailPrice, 2) }}</td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $row->product_id }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-700">{{ $row->product_name }}</td>
+                        <td class="px-6 py-4 text-sm text-right font-semibold {{ $row->total_stock <= 10 ? 'text-rose-600' : 'text-gray-900' }}">{{ number_format($row->total_stock) }}</td>
+                        <td class="px-6 py-4 text-sm text-right text-gray-900">₱{{ number_format($row->lowest_price ?? 0, 2) }}</td>
+                        <td class="px-6 py-4 text-sm text-right text-gray-900">₱{{ number_format($row->highest_price ?? 0, 2) }}</td>
                         <td class="px-6 py-4">
                             @php
-                                $statusClass = match($row->Status) {
-                                    'Available' => 'bg-emerald-100 text-emerald-700',
-                                    'Low Stock' => 'bg-amber-100 text-amber-700',
-                                    'Out of Stock' => 'bg-rose-100 text-rose-700',
+                                $statusClass = match($row->status) {
+                                    'plenty' => 'bg-emerald-100 text-emerald-700',
+                                    'low on stock' => 'bg-amber-100 text-amber-700',
+                                    'out of stock' => 'bg-rose-100 text-rose-700',
                                     default => 'bg-gray-100 text-gray-700'
                                 };
                             @endphp
-                            <span class="px-2 py-1 text-xs font-medium rounded-full {{ $statusClass }}">{{ $row->Status }}</span>
+                            <span class="px-2 py-1 text-xs font-medium rounded-full {{ $statusClass }}">{{ $row->status }}</span>
                         </td>
                     </tr>
                     @endforeach
@@ -124,15 +130,15 @@
             <form action="{{ route('products.store') }}" method="POST">
                 @csrf
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
-                    <input type="text" name="Name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Product name</label>
+                    <input type="text" name="name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
                 </div>
                 <div class="mb-5">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                    <select name="CategoryID" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    <select name="category_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
                         <option value="">Select Category</option>
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}">{{ $category->Title }}</option>
+                            <option value="{{ $category->id }}">{{ $category->title }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -158,14 +164,14 @@
                 @csrf
                 @method('PUT')
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
-                    <input id="editName" type="text" name="Name" required class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Product name</label>
+                    <input id="editName" type="text" name="name" required class="w-full border border-gray-300 rounded-lg px-3 py-2">
                 </div>
                 <div class="mb-5">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                    <select id="editCategoryID" name="CategoryID" required class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                    <select id="editCategoryID" name="category_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2">
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}">{{ $category->Title }}</option>
+                            <option value="{{ $category->id }}">{{ $category->title }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -207,8 +213,8 @@
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
     function openEditProduct(product) {
         document.getElementById('editForm').action = `/products/${product.id}`;
-        document.getElementById('editName').value = product.Name;
-        document.getElementById('editCategoryID').value = product.CategoryID;
+        document.getElementById('editName').value = product.name;
+        document.getElementById('editCategoryID').value = product.category_id;
         openModal('editModal');
     }
     function openDeleteModal(url) {
@@ -217,3 +223,4 @@
     }
 </script>
 @endsection
+

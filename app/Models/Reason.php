@@ -13,11 +13,11 @@ class Reason extends Model
     protected $table = 'reasons';
 
     protected $fillable = [
-        'Title',
+        'title',
     ];
 
     public function stockOuts(): HasMany
     {
-        return $this->hasMany(StockOut::class, 'ReasonID');
+        return $this->hasMany(StockOut::class, 'reason_id');
     }
 }

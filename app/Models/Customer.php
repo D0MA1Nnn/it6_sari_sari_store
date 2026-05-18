@@ -13,19 +13,19 @@ class Customer extends Model
     protected $table = 'customers';
 
     protected $fillable = [
-        'FirstName',
-        'MiddleName',
-        'LastName',
-        'ContactNumber',
+        'first_name',
+        'middle_name',
+        'last_name',
+        'phone_number',
     ];
 
     public function transactions(): HasMany
     {
-        return $this->hasMany(Transaction::class, 'CustomerID');
+        return $this->hasMany(Transaction::class, 'customer_id');
     }
 
     public function blockLists(): HasMany
     {
-        return $this->hasMany(BlockList::class, 'CustomerID');
+        return $this->hasMany(BlockList::class, 'customer_id');
     }
 }

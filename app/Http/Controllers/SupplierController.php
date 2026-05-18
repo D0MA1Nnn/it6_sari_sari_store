@@ -19,11 +19,11 @@ class SupplierController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'Name' => ['required', 'string', 'max:255'],
-            'Street' => ['required', 'string', 'max:255'],
-            'City' => ['required', 'string', 'max:255'],
-            'ZipCode' => ['required', 'string', 'max:255'],
-            'PhoneNumber' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
+            'street' => ['required', 'string', 'max:255'],
+            'city' => ['required', 'string', 'max:255'],
+            'zip_code' => ['required', 'string', 'max:255'],
+            'phone_number' => ['required', 'string', 'max:255'],
         ]);
 
         Supplier::create($validated);
@@ -34,11 +34,11 @@ class SupplierController extends Controller
     public function update(Request $request, Supplier $supplier): RedirectResponse
     {
         $validated = $request->validate([
-            'Name' => ['required', 'string', 'max:255'],
-            'Street' => ['required', 'string', 'max:255'],
-            'City' => ['required', 'string', 'max:255'],
-            'ZipCode' => ['required', 'string', 'max:255'],
-            'PhoneNumber' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
+            'street' => ['required', 'string', 'max:255'],
+            'city' => ['required', 'string', 'max:255'],
+            'zip_code' => ['required', 'string', 'max:255'],
+            'phone_number' => ['required', 'string', 'max:255'],
         ]);
 
         $supplier->update($validated);

@@ -19,7 +19,7 @@ class CategoryController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'Title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
         ]);
 
         Category::create($validated);
@@ -30,7 +30,7 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category): RedirectResponse
     {
         $validated = $request->validate([
-            'Title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
         ]);
 
         $category->update($validated);

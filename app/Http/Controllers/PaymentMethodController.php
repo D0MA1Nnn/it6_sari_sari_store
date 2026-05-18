@@ -19,7 +19,7 @@ class PaymentMethodController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'Method' => ['required', 'string', 'max:255'],
+            'method' => ['required', 'string', 'max:255'],
         ]);
 
         PaymentMethod::create($validated);
@@ -30,7 +30,7 @@ class PaymentMethodController extends Controller
     public function update(Request $request, PaymentMethod $paymentMethod): RedirectResponse
     {
         $validated = $request->validate([
-            'Method' => ['required', 'string', 'max:255'],
+            'method' => ['required', 'string', 'max:255'],
         ]);
 
         $paymentMethod->update($validated);

@@ -14,7 +14,7 @@ class BlockListController extends Controller
     public function index(): View
     {
         $blockLists = BlockList::with(['customer', 'violation'])->orderByDesc('id')->get();
-        $customers = Customer::orderBy('FirstName')->get();
+        $customers = Customer::orderBy('first_name')->get();
         $violations = Violation::orderBy('Type')->get();
 
         return view('block_lists', compact('blockLists', 'customers', 'violations'));
@@ -23,8 +23,8 @@ class BlockListController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'CustomerID' => ['required', 'integer', 'exists:customers,id'],
-            'ViolationID' => ['required', 'integer', 'exists:violations,id'],
+            'customer_id' => ['required', 'integer', 'exists:customers,id'],
+            'violation_id' => ['required', 'integer', 'exists:violations,id'],
         ]);
 
         BlockList::create($validated);
@@ -35,8 +35,8 @@ class BlockListController extends Controller
     public function update(Request $request, BlockList $blockList): RedirectResponse
     {
         $validated = $request->validate([
-            'CustomerID' => ['required', 'integer', 'exists:customers,id'],
-            'ViolationID' => ['required', 'integer', 'exists:violations,id'],
+            'customer_id' => ['required', 'integer', 'exists:customers,id'],
+            'violation_id' => ['required', 'integer', 'exists:violations,id'],
         ]);
 
         $blockList->update($validated);

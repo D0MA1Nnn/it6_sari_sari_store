@@ -13,15 +13,15 @@ class Supplier extends Model
     protected $table = 'suppliers';
 
     protected $fillable = [
-        'Name',
-        'Street',
-        'City',
-        'ZipCode',
-        'PhoneNumber',
+        'name',
+        'street',
+        'city',
+        'zip_code',
+        'phone_number',
     ];
 
     public function stockIns(): HasMany
     {
-        return $this->hasMany(StockIn::class, 'SupplierID');
+        return $this->hasMany(StockIn::class, 'supplier_id');
     }
 }

@@ -55,7 +55,7 @@
         $totalSpent = 0;
         foreach($customers as $customer) {
             foreach($customer->transactions as $transaction) {
-                $totalSpent += $transaction->Quantity * ($transaction->product?->stock?->RetailPrice ?? 0);
+                $totalSpent += $transaction->quantity * ($transaction->product?->stock?->selling_price ?? 0);
             }
         }
     @endphp
@@ -63,7 +63,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Customers</p>
+                    <p class="text-sm text-gray-500">total Customers</p>
                     <p class="text-2xl font-bold text-gray-800">{{ number_format($totalCustomers) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
@@ -102,8 +102,8 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Sales Value</p>
-                    <p class="text-2xl font-bold text-gray-800">${{ number_format($totalSpent, 2) }}</p>
+                    <p class="text-sm text-gray-500">total Sales Value</p>
+                    <p class="text-2xl font-bold text-gray-800">₱{{ number_format($totalSpent, 2) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
                     <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -135,11 +135,11 @@
                 <thead class="bg-gray-50">
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Full Name</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Full name</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Contact Number</th>
                         <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Orders</th>
-                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Spent</th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">total Spent</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">status</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Customer Since</th>
                         <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
@@ -150,25 +150,25 @@
                         $orderCount = $customer->transactions ? $customer->transactions->count() : 0;
                         $totalCustomerSpent = 0;
                         foreach($customer->transactions as $transaction) {
-                            $totalCustomerSpent += $transaction->Quantity * ($transaction->product?->stock?->RetailPrice ?? 0);
+                            $totalCustomerSpent += $transaction->quantity * ($transaction->product?->stock?->selling_price ?? 0);
                         }
                         $isBlocked = $customer->blockLists && $customer->blockLists->count() > 0;
                         $statusClass = $isBlocked ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700';
                         $statusText = $isBlocked ? 'Blocked' : 'Active';
                     @endphp
-                    <tr class="table-row-hover transition-smooth customer-row" data-name="{{ strtolower($customer->FirstName . ' ' . $customer->LastName . ' ' . $customer->MiddleName) }}" data-contact="{{ $customer->ContactNumber }}">
+                    <tr class="table-row-hover transition-smooth customer-row" data-name="{{ strtolower($customer->first_name . ' ' . $customer->last_name . ' ' . $customer->middle_name) }}" data-contact="{{ $customer->phone_number }}">
                         <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $customer->id }}</td>
                         <td class="px-6 py-4">
-                            <div class="font-medium text-gray-900">{{ $customer->FirstName }} {{ $customer->LastName }}</div>
-                            <div class="text-xs text-gray-400">{{ $customer->MiddleName }}</div>
+                            <div class="font-medium text-gray-900">{{ $customer->first_name }} {{ $customer->last_name }}</div>
+                            <div class="text-xs text-gray-400">{{ $customer->middle_name }}</div>
                         </td>
-                        <td class="px-6 py-4 text-sm text-gray-700">{{ $customer->ContactNumber }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-700">{{ $customer->phone_number }}</td>
                         <td class="px-6 py-4 text-center">
                             <span class="px-2 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700">
                                 {{ number_format($orderCount) }} order(s)
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-sm text-right font-semibold text-indigo-600">${{ number_format($totalCustomerSpent, 2) }}</td>
+                        <td class="px-6 py-4 text-sm text-right font-semibold text-indigo-600">₱{{ number_format($totalCustomerSpent, 2) }}</td>
                         <td class="px-6 py-4">
                             <span class="px-2 py-1 text-xs font-medium rounded-full {{ $statusClass }}">{{ $statusText }}</span>
                         </td>
@@ -217,21 +217,21 @@
                 @csrf
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
-                        <input type="text" name="FirstName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="First name">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">First name</label>
+                        <input type="text" name="first_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="First name">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                        <input type="text" name="LastName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Last name">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Last name</label>
+                        <input type="text" name="last_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Last name">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Middle Name</label>
-                    <input type="text" name="MiddleName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Middle name">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Middle name</label>
+                    <input type="text" name="middle_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Middle name">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Contact Number</label>
-                    <input type="text" name="ContactNumber" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="+1 234 567 8900">
+                    <input type="text" name="phone_number" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="+1 234 567 8900">
                     <p class="text-xs text-gray-500 mt-1">Enter a valid phone number for customer communications.</p>
                 </div>
                 <div class="flex justify-end space-x-3 pt-2">
@@ -268,21 +268,21 @@
                 @method('PUT')
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
-                        <input id="editFirstName" type="text" name="FirstName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">First name</label>
+                        <input id="editFirstName" type="text" name="first_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                        <input id="editLastName" type="text" name="LastName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Last name</label>
+                        <input id="editLastName" type="text" name="last_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Middle Name</label>
-                    <input id="editMiddleName" type="text" name="MiddleName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Middle name</label>
+                    <input id="editMiddleName" type="text" name="middle_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Contact Number</label>
-                    <input id="editContactNumber" type="text" name="ContactNumber" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    <input id="editContactNumber" type="text" name="phone_number" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                 </div>
                 <div class="flex justify-end space-x-3 pt-2">
                     <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
@@ -351,10 +351,10 @@
     
     function openEditCustomer(customer) {
         document.getElementById('editForm').action = `/customers/${customer.id}`;
-        document.getElementById('editFirstName').value = customer.FirstName;
-        document.getElementById('editLastName').value = customer.LastName;
-        document.getElementById('editMiddleName').value = customer.MiddleName;
-        document.getElementById('editContactNumber').value = customer.ContactNumber;
+        document.getElementById('editFirstName').value = customer.first_name;
+        document.getElementById('editLastName').value = customer.last_name;
+        document.getElementById('editMiddleName').value = customer.middle_name;
+        document.getElementById('editContactNumber').value = customer.phone_number;
         openModal('editModal');
     }
     

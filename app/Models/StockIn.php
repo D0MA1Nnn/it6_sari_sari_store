@@ -13,19 +13,20 @@ class StockIn extends Model
     protected $table = 'stock_ins';
 
     protected $fillable = [
-        'ProductID',
-        'SupplierID',
-        'CostPrice',
-        'Quantity',
+        'product_id',
+        'supplier_id',
+        'cost_price',
+        'selling_price',
+        'quantity',
     ];
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class, 'ProductID');
+        return $this->belongsTo(Product::class, 'product_id');
     }
 
     public function supplier(): BelongsTo
     {
-        return $this->belongsTo(Supplier::class, 'SupplierID');
+        return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 }

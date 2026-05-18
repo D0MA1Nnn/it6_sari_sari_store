@@ -13,11 +13,11 @@ class PaymentTerm extends Model
     protected $table = 'payment_terms';
 
     protected $fillable = [
-        'Term',
+        'term',
     ];
 
     public function transactions(): HasMany
     {
-        return $this->hasMany(Transaction::class, 'PaymentTermID');
+        return $this->hasMany(Transaction::class, 'payment_term_id');
     }
 }

@@ -47,15 +47,15 @@
     <!-- Stats Cards -->
     @php
         $totalBlocked = $blockLists->count();
-        $uniqueCustomers = $blockLists->unique('CustomerID')->count();
-        $uniqueViolations = $blockLists->unique('ViolationID')->count();
+        $uniqueCustomers = $blockLists->unique('customer_id')->count();
+        $uniqueViolations = $blockLists->unique('violation_id')->count();
         $recentBlocks = $blockLists->where('created_at', '>=', now()->subDays(30))->count();
     @endphp
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Block Records</p>
+                    <p class="text-sm text-gray-500">total Block Records</p>
                     <p class="text-2xl font-bold text-gray-800">{{ number_format($totalBlocked) }}</p>
                 </div>
                 <div class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center">
@@ -161,10 +161,10 @@
                                 </div>
                                 <div>
                                     <div class="font-medium text-gray-900">
-                                        {{ $blockList->customer?->FirstName }} {{ $blockList->customer?->LastName }}
+                                        {{ $blockList->customer?->first_name }} {{ $blockList->customer?->last_name }}
                                     </div>
                                     <div class="text-xs text-gray-400">
-                                        {{ $blockList->customer?->ContactNumber }}
+                                        {{ $blockList->customer?->phone_number }}
                                     </div>
                                 </div>
                             </div>
@@ -276,14 +276,14 @@
                 @csrf
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Customer</label>
-                    <select name="CustomerID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500">
+                    <select name="customer_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500">
                         <option value="">Select Customer</option>
                         @foreach($customers as $customer)
                             @php
-                                $isAlreadyBlocked = $blockLists->contains('CustomerID', $customer->id);
+                                $isAlreadyBlocked = $blockLists->contains('customer_id', $customer->id);
                             @endphp
                             <option value="{{ $customer->id }}" {{ $isAlreadyBlocked ? 'disabled' : '' }}>
-                                {{ $customer->FirstName }} {{ $customer->LastName }} ({{ $customer->ContactNumber }})
+                                {{ $customer->first_name }} {{ $customer->last_name }} ({{ $customer->phone_number }})
                                 @if($isAlreadyBlocked) - Already Blocked @endif
                             </option>
                         @endforeach
@@ -292,7 +292,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Violation Type</label>
-                    <select name="ViolationID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500">
+                    <select name="violation_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500">
                         <option value="">Select Violation</option>
                         @foreach($violations as $violation)
                             <option value="{{ $violation->id }}">{{ $violation->Type }}</option>
@@ -342,15 +342,15 @@
                 @method('PUT')
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Customer</label>
-                    <select id="editCustomerID" name="CustomerID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                    <select id="editCustomerID" name="customer_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
                         @foreach($customers as $customer)
-                            <option value="{{ $customer->id }}">{{ $customer->FirstName }} {{ $customer->LastName }} ({{ $customer->ContactNumber }})</option>
+                            <option value="{{ $customer->id }}">{{ $customer->first_name }} {{ $customer->last_name }} ({{ $customer->phone_number }})</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Violation Type</label>
-                    <select id="editViolationID" name="ViolationID" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+                    <select id="editViolationID" name="violation_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500">
                         @foreach($violations as $violation)
                             <option value="{{ $violation->id }}">{{ $violation->Type }}</option>
                         @endforeach
@@ -406,8 +406,8 @@
     
     function openEditBlock(blockList) {
         document.getElementById('editForm').action = `/block-lists/${blockList.id}`;
-        document.getElementById('editCustomerID').value = blockList.CustomerID;
-        document.getElementById('editViolationID').value = blockList.ViolationID;
+        document.getElementById('editCustomerID').value = blockList.customer_id;
+        document.getElementById('editViolationID').value = blockList.violation_id;
         openModal('editModal');
     }
     

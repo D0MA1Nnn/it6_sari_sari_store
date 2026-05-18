@@ -13,7 +13,7 @@ class StockController extends Controller
     public function index(): View
     {
         $stocks = Stock::with('product')->orderByDesc('id')->get();
-        $products = Product::orderBy('Name')->get();
+        $products = Product::orderBy('name')->get();
 
         return view('stocks', compact('stocks', 'products'));
     }
@@ -21,10 +21,10 @@ class StockController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'ProductID' => ['required', 'integer', 'exists:products,id'],
-            'RetailPrice' => ['required', 'numeric', 'min:0'],
-            'StockQuantity' => ['required', 'integer'],
-            'Status' => ['required', 'string', 'max:255'],
+            'product_id' => ['required', 'integer', 'exists:products,id'],
+            'selling_price' => ['required', 'numeric', 'min:0'],
+            'stock_quantity' => ['required', 'integer'],
+            'status' => ['required', 'string', 'max:255'],
         ]);
 
         Stock::create($validated);
@@ -35,10 +35,10 @@ class StockController extends Controller
     public function update(Request $request, Stock $stock): RedirectResponse
     {
         $validated = $request->validate([
-            'ProductID' => ['required', 'integer', 'exists:products,id'],
-            'RetailPrice' => ['required', 'numeric', 'min:0'],
-            'StockQuantity' => ['required', 'integer'],
-            'Status' => ['required', 'string', 'max:255'],
+            'product_id' => ['required', 'integer', 'exists:products,id'],
+            'selling_price' => ['required', 'numeric', 'min:0'],
+            'stock_quantity' => ['required', 'integer'],
+            'status' => ['required', 'string', 'max:255'],
         ]);
 
         $stock->update($validated);

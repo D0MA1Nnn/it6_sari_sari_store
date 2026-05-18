@@ -15,27 +15,27 @@ class Product extends Model
     protected $table = 'products';
 
     protected $fillable = [
-        'Name',
-        'CategoryID',
+        'name',
+        'category_id',
     ];
 
     public function category(): BelongsTo
     {
-        return $this->belongsTo(Category::class, 'CategoryID');
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
     public function stockIns(): HasMany
     {
-        return $this->hasMany(StockIn::class, 'ProductID');
+        return $this->hasMany(StockIn::class, 'product_id');
     }
 
     public function stockOuts(): HasMany
     {
-        return $this->hasMany(StockOut::class, 'ProductID');
+        return $this->hasMany(StockOut::class, 'product_id');
     }
 
     public function stock(): HasOne
     {
-        return $this->hasOne(Stock::class, 'ProductID');
+        return $this->hasOne(Stock::class, 'product_id');
     }
 }

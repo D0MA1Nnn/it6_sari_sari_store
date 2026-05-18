@@ -19,7 +19,7 @@ class PaymentTermController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'Term' => ['required', 'string', 'max:255'],
+            'term' => ['required', 'string', 'max:255'],
         ]);
 
         PaymentTerm::create($validated);
@@ -30,7 +30,7 @@ class PaymentTermController extends Controller
     public function update(Request $request, PaymentTerm $paymentTerm): RedirectResponse
     {
         $validated = $request->validate([
-            'Term' => ['required', 'string', 'max:255'],
+            'term' => ['required', 'string', 'max:255'],
         ]);
 
         $paymentTerm->update($validated);

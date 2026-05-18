@@ -13,19 +13,19 @@ class StockOut extends Model
     protected $table = 'stock_outs';
 
     protected $fillable = [
-        'ProductID',
-        'ReasonID',
-        'Quantity',
-        'Transaction_ID',
+        'product_id',
+        'reason_id',
+        'quantity',
+        'transaction_id',
     ];
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class, 'ProductID');
+        return $this->belongsTo(Product::class, 'product_id');
     }
 
     public function transaction(): BelongsTo
     {
-        return $this->belongsTo(Transaction::class, 'Transaction_ID');
+        return $this->belongsTo(Transaction::class, 'transaction_id');
     }
 }

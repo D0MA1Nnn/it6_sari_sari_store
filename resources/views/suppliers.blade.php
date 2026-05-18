@@ -48,7 +48,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">Total Suppliers</p>
+                    <p class="text-sm text-gray-500">total Suppliers</p>
                     <p class="text-2xl font-bold text-gray-800">{{ $suppliers->count() }}</p>
                 </div>
                 <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
@@ -84,7 +84,7 @@
                 <thead class="bg-gray-50">
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Supplier Name</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Supplier name</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Address</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Phone</th>
                         <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
@@ -95,14 +95,14 @@
                     <tr class="table-row-hover transition-smooth">
                         <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ $supplier->id }}</td>
                         <td class="px-6 py-4">
-                            <div class="font-medium text-gray-900">{{ $supplier->Name }}</div>
+                            <div class="font-medium text-gray-900">{{ $supplier->name }}</div>
                         </td>
                         <td class="px-6 py-4">
                             <div class="text-sm text-gray-500">
-                                {{ $supplier->Street }}, {{ $supplier->City }} {{ $supplier->ZipCode }}
+                                {{ $supplier->street }}, {{ $supplier->city }} {{ $supplier->zip_code }}
                             </div>
                         </td>
-                        <td class="px-6 py-4 text-sm text-gray-700">{{ $supplier->PhoneNumber }}</td>
+                        <td class="px-6 py-4 text-sm text-gray-700">{{ $supplier->phone_number }}</td>
                         <td class="px-6 py-4 text-right space-x-2">
                             <button onclick='openEditSupplier({{ json_encode($supplier) }})' class="text-amber-600 hover:text-amber-700 font-medium text-sm transition-smooth">Edit</button>
                             <button onclick='openDeleteModal("{{ route('suppliers.destroy', $supplier) }}")' class="text-rose-600 hover:text-rose-700 font-medium text-sm transition-smooth">Delete</button>
@@ -139,25 +139,25 @@
             <form action="{{ route('suppliers.store') }}" method="POST" class="space-y-4">
                 @csrf
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
-                    <input type="text" name="Name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter company name">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Company name</label>
+                    <input type="text" name="name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter company name">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Street</label>
-                        <input type="text" name="Street" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Street address">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">street</label>
+                        <input type="text" name="street" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="street address">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">City</label>
-                        <input type="text" name="City" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="City">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">city</label>
+                        <input type="text" name="city" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="city">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Zip Code</label>
-                        <input type="text" name="ZipCode" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Zip code">
+                        <input type="text" name="zip_code" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Zip code">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                        <input type="text" name="PhoneNumber" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Contact number">
+                        <input type="text" name="phone_number" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Contact number">
                     </div>
                 </div>
                 <div class="flex justify-end space-x-3 pt-2">
@@ -186,25 +186,25 @@
                 @csrf
                 @method('PUT')
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
-                    <input id="editName" type="text" name="Name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Company name</label>
+                    <input id="editName" type="text" name="name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Street</label>
-                        <input id="editStreet" type="text" name="Street" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">street</label>
+                        <input id="editStreet" type="text" name="street" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">City</label>
-                        <input id="editCity" type="text" name="City" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">city</label>
+                        <input id="editCity" type="text" name="city" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Zip Code</label>
-                        <input id="editZipCode" type="text" name="ZipCode" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <input id="editZipCode" type="text" name="zip_code" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                        <input id="editPhoneNumber" type="text" name="PhoneNumber" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <input id="editPhoneNumber" type="text" name="phone_number" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                     </div>
                 </div>
                 <div class="flex justify-end space-x-3 pt-2">
@@ -257,11 +257,11 @@
     
     function openEditSupplier(supplier) {
         document.getElementById('editForm').action = `/suppliers/${supplier.id}`;
-        document.getElementById('editName').value = supplier.Name;
-        document.getElementById('editStreet').value = supplier.Street;
-        document.getElementById('editCity').value = supplier.City;
-        document.getElementById('editZipCode').value = supplier.ZipCode;
-        document.getElementById('editPhoneNumber').value = supplier.PhoneNumber;
+        document.getElementById('editName').value = supplier.name;
+        document.getElementById('editStreet').value = supplier.street;
+        document.getElementById('editCity').value = supplier.city;
+        document.getElementById('editZipCode').value = supplier.zip_code;
+        document.getElementById('editPhoneNumber').value = supplier.phone_number;
         openModal('editModal');
     }
     

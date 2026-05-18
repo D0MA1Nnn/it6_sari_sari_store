@@ -13,14 +13,24 @@ class Stock extends Model
     protected $table = 'stocks';
 
     protected $fillable = [
-        'ProductID',
-        'RetailPrice',
-        'StockQuantity',
-        'Status',
+        'product_id',
+        'selling_price',
+        'stock_quantity',
+        'status',
+        'version',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Stock $stock): void {
+            if ($stock->version === null) {
+                $stock->version = 1;
+            }
+        });
+    }
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class, 'ProductID');
+        return $this->belongsTo(Product::class, 'product_id');
     }
 }
